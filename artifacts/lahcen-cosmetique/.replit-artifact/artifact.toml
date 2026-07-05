@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Lahcen Cosmetique"
+version = "1.0.0"
+id = "artifacts/lahcen-cosmetique"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25178
+
+[services.development]
+run = "pnpm --filter @workspace/lahcen-cosmetique run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lahcen-cosmetique", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lahcen-cosmetique/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25178"
+BASE_PATH = "/"
